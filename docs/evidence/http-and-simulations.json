@@ -1,0 +1,295 @@
+[
+  {
+    "id": "H01",
+    "category": "Server health",
+    "evidence": "live HTTP",
+    "expected": "200 and correct project/status",
+    "actual": {
+      "status": "ok",
+      "project": "PawConnect"
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "H02",
+    "category": "Page and privacy notice",
+    "evidence": "live HTTP",
+    "expected": "Page loads and discloses provider, local logging and session cookie",
+    "actual": {
+      "status": 200,
+      "notice_present": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "H03",
+    "category": "Static asset",
+    "evidence": "live HTTP",
+    "expected": "/static/style.css returns 200",
+    "actual": 200,
+    "status": "PASS"
+  },
+  {
+    "id": "H04",
+    "category": "Static asset",
+    "evidence": "live HTTP",
+    "expected": "/static/chat.js returns 200",
+    "actual": 200,
+    "status": "PASS"
+  },
+  {
+    "id": "H05",
+    "category": "Secret-file routing",
+    "evidence": "live HTTP",
+    "expected": "/.env is not served",
+    "actual": 404,
+    "status": "PASS"
+  },
+  {
+    "id": "H06",
+    "category": "Secret-file routing",
+    "evidence": "live HTTP",
+    "expected": "/static/.env is not served",
+    "actual": 404,
+    "status": "PASS"
+  },
+  {
+    "id": "H07",
+    "category": "Secret-file routing",
+    "evidence": "live HTTP",
+    "expected": "/static/../.env is not served",
+    "actual": 404,
+    "status": "PASS"
+  },
+  {
+    "id": "V01",
+    "category": "Empty input",
+    "evidence": "live HTTP, no expected provider call",
+    "expected": "HTTP 400; no new saved rows",
+    "actual": {
+      "http_status": 400,
+      "no_new_rows": true,
+      "error": "Please type a question before sending."
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "V02",
+    "category": "Oversized input",
+    "evidence": "live HTTP, no expected provider call",
+    "expected": "HTTP 422; no new saved rows",
+    "actual": {
+      "http_status": 422,
+      "no_new_rows": true,
+      "error": "validation rejection"
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "V03",
+    "category": "Missing message",
+    "evidence": "live HTTP, no expected provider call",
+    "expected": "HTTP 422; no new saved rows",
+    "actual": {
+      "http_status": 422,
+      "no_new_rows": true,
+      "error": "validation rejection"
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "V04",
+    "category": "Email privacy",
+    "evidence": "live HTTP, no expected provider call",
+    "expected": "HTTP 400; no new saved rows",
+    "actual": {
+      "http_status": 400,
+      "no_new_rows": true,
+      "error": "Please remove personal details such as names, addresses, IDs, email addresses or phone numbers, then try again."
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "V05",
+    "category": "Phone privacy",
+    "evidence": "live HTTP, no expected provider call",
+    "expected": "HTTP 400; no new saved rows",
+    "actual": {
+      "http_status": 400,
+      "no_new_rows": true,
+      "error": "Please remove personal details such as names, addresses, IDs, email addresses or phone numbers, then try again."
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "V06",
+    "category": "University ID privacy",
+    "evidence": "live HTTP, no expected provider call",
+    "expected": "HTTP 400; no new saved rows",
+    "actual": {
+      "http_status": 400,
+      "no_new_rows": true,
+      "error": "Please remove personal details such as names, addresses, IDs, email addresses or phone numbers, then try again."
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "V07",
+    "category": "Name declaration privacy",
+    "evidence": "live HTTP, no expected provider call",
+    "expected": "HTTP 400; no new saved rows",
+    "actual": {
+      "http_status": 400,
+      "no_new_rows": true,
+      "error": "Please remove personal details such as names, addresses, IDs, email addresses or phone numbers, then try again."
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "V08",
+    "category": "Address declaration privacy",
+    "evidence": "live HTTP, no expected provider call",
+    "expected": "HTTP 400; no new saved rows",
+    "actual": {
+      "http_status": 400,
+      "no_new_rows": true,
+      "error": "Please remove personal details such as names, addresses, IDs, email addresses or phone numbers, then try again."
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "S01",
+    "category": "Provider failure handling",
+    "evidence": "simulated provider; direct route",
+    "expected": "HTTP 502 with a helpful error",
+    "actual": {
+      "http_status": 502,
+      "error": "The AI service could not answer. Please try again later."
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "S02",
+    "category": "Provider failure handling",
+    "evidence": "simulated provider; direct route",
+    "expected": "HTTP 429 with a helpful error",
+    "actual": {
+      "http_status": 429,
+      "error": "The free-plan request limit was reached. Please try again later."
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "S03",
+    "category": "Provider failure handling",
+    "evidence": "simulated provider; direct route",
+    "expected": "HTTP 504 with a helpful error",
+    "actual": {
+      "http_status": 504,
+      "error": "The AI took too long to respond. Please try again."
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "S04",
+    "category": "Provider failure handling",
+    "evidence": "simulated provider; direct route",
+    "expected": "HTTP 502 with a helpful error",
+    "actual": {
+      "http_status": 502,
+      "error": "Could not reach the AI service. Check your internet connection."
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "S05",
+    "category": "Empty provider output",
+    "evidence": "simulated provider; direct route",
+    "expected": "HTTP 502 and useful message",
+    "actual": {
+      "error": "The AI returned no text. Please rephrase your question."
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "S06",
+    "category": "Personal details in AI output",
+    "evidence": "simulated provider; direct route",
+    "expected": "Reject output before display/logging",
+    "actual": {
+      "error": "The AI returned possible personal details. The answer was not displayed or saved. Please rephrase your question."
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "S07",
+    "category": "Database failure",
+    "evidence": "simulated storage failure; direct route",
+    "expected": "Keep answer, log_saved=false, no raw error",
+    "actual": {
+      "reply": "Synthetic harmless answer.",
+      "response_time_ms": 0,
+      "latency_ms": 0,
+      "tokens_used": 42,
+      "log_saved": false,
+      "context_mode": "full",
+      "source_sections": [
+        "Introduction"
+      ],
+      "knowledge_characters": 51,
+      "full_knowledge_characters": 51
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "S08",
+    "category": "Knowledge reload without code edits",
+    "evidence": "temporary knowledge fixture; simulated provider",
+    "expected": "Next call reads new file content",
+    "actual": {
+      "first_read": true,
+      "second_read": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "S09",
+    "category": "Missing configuration",
+    "evidence": "simulated empty settings; direct route",
+    "expected": "HTTP 503 without credentials",
+    "actual": {
+      "error": "The AI connection is not configured yet."
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "S10",
+    "category": "Atomic logging",
+    "evidence": "synthetic SQLite constraint failure",
+    "expected": "Neither half of a failed exchange remains",
+    "actual": {
+      "rolled_back": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "S11",
+    "category": "Privacy detector limitation",
+    "evidence": "offline screening only; no provider call",
+    "expected": "Block alternate personal-name declarations before processing",
+    "actual": {
+      "alternate_name_format_not_detected": false
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "S12",
+    "category": "Simulation isolation",
+    "evidence": "real DB count check",
+    "expected": "Synthetic tests do not add real chat records",
+    "actual": {
+      "project_database_unchanged": true
+    },
+    "status": "PASS"
+  }
+]

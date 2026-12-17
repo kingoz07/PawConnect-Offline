@@ -1,0 +1,36 @@
+[
+  {
+    "width": 1366,
+    "status": "PASS",
+    "checks": [
+      "persona and welcome",
+      "no horizontal overflow",
+      "privacy before request",
+      "Shift+Enter newline",
+      "Enter sends once",
+      "HTML displayed as text",
+      "history restoration",
+      "clear confirmation",
+      "no JavaScript errors"
+    ],
+    "evidence": "real browser rendering; simulated chat/history/reset responses; local page and assets",
+    "browser": "151.0.7922.34"
+  },
+  {
+    "width": 390,
+    "status": "PASS",
+    "checks": [
+      "persona and welcome",
+      "no horizontal overflow",
+      "privacy before request",
+      "Shift+Enter newline",
+      "Enter sends once",
+      "HTML displayed as text",
+      "history restoration",
+      "clear confirmation",
+      "no JavaScript errors"
+    ],
+    "evidence": "real browser rendering; simulated chat/history/reset responses; local page and assets",
+    "browser": "151.0.7922.34"
+  }
+]

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PawConnect · A little guidance, a new beginning</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <script src="/static/chat.js" defer></script>
+</head>
+
+<body>
+  <main class="layout">
+    <aside class="intro">
+      <div class="brand"><span class="mark" aria-hidden="true">🐾</span> PawConnect</div>
+      <span class="eyebrow">A COLLEGE DEMONSTRATION</span>
+      <h1>A little guidance.<br>A new beginning.</h1>
+      <p class="lead">Explore adoption, everyday care, and kinder choices for animals.</p>
+      <div class="pet-row"><span aria-hidden="true">🐕</span>
+        <div><strong>Meet Buddy, Max & Ruby</strong>
+          <p>Compare three fictional dogs and their everyday preferences.</p>
+        </div>
+      </div>
+      <div class="pet-row"><span aria-hidden="true">🐈</span>
+        <div><strong>Meet Luna, Milo & Cleo</strong>
+          <p>Explore playful, quiet and routine-loving sample cats.</p>
+        </div>
+      </div>
+      <p class="sample-note">All pet profiles and shelter policies are fictional examples. This guide cannot arrange
+        adoptions or rescue services.</p>
+    </aside>
+    <section class="chat-panel" aria-label="PawConnect chat">
+      <header class="chat-header">
+        <div>
+          <h2 id="assistant-heading">Pawli, your adoption companion</h2>
+          <p>Friendly guidance · Short, polite answers</p>
+        </div><span class="badge">AI guide</span>
+      </header>
+      <div class="privacy"><strong>A small privacy reminder</strong><br>Don't enter names, phone numbers, email
+        addresses, IDs or other personal details. Your messages are sent to Google Gemini to generate answers.
+        Successful questions and answers are saved in a local database on this laptop, with timestamps, response times
+        and token counts, for project evaluation. A session cookie links your messages. General guidance only; contact a
+        veterinarian for health concerns.</div>
+      <div id="messages" class="messages" role="log" aria-live="polite" aria-label="Conversation">
+        <div class="message assistant"><span class="speaker">PAWLI</span>
+          <p>Hi, I'm Pawli, your friendly adoption and basic-care guide. Ask about six fictional pets, adoption
+            readiness, budgets, everyday care or training.</p>
+        </div>
+      </div>
+      <div class="suggestions" aria-label="Suggested questions">
+        <button type="button">Compare the dogs</button>
+        <button type="button">Am I ready to adopt?</button>
+        <button type="button">Prepare for a cat</button>
+        <button type="button">A dog's first week</button>
+        <button type="button">Training basics</button>
+        <button type="button">Plan a care budget</button>
+      </div>
+      <div class="chat-tools"><a href="/guide" target="_blank" rel="noopener">Read our sample guide ↗</a><button
+          id="clear-chat" type="button">Clear chat</button></div>
+      <form id="chat-form" class="composer">
+        <label class="sr-only" for="question">Your question</label>
+        <textarea id="question" rows="2" maxlength="2000" placeholder="Ask about adoption or pet care…"
+          required></textarea>
+        <button id="send" type="submit">Send <span aria-hidden="true">↗</span></button>
+      </form>
+      <div class="footer"><span id="status" role="status">Fictional shelter · Please check important information.</span>
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>
