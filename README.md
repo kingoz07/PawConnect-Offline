@@ -145,7 +145,7 @@ SQLite logs are unencrypted local files. Anyone with access to this laptop's
 files may read them. The demo has no user accounts or production security audit.
 Keep it on localhost; do not expose it publicly as-is.
 
-The key stays on the backend. `.env`, databases, backups and evaluation outputs
+The key stays on the backend. `.env`, databases,  backups materials and evaluation outputs
 are excluded from Git. The submission archive is separately checked to exclude
 keys, databases and real conversation history. No messages or files are sent to
 the college form automatically.
